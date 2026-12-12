@@ -95,3 +95,78 @@
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
+
+
+/* Restore the brand orange and make the hero background visibly animated */
+:root{
+  --orange:#ff6700;
+  --peach:#fecb8b;
+  --accent-deep:#a83f00;
+  --accent-light:#ffe0c7;
+}
+.hero-bg{
+  background:
+    radial-gradient(ellipse at 18% 75%,rgba(255,103,0,.25),transparent 42%),
+    radial-gradient(ellipse at 82% 24%,rgba(254,203,139,.18),transparent 38%),
+    linear-gradient(115deg,#242424 0%,#3a302a 38%,#292929 68%,#493023 100%);
+  background-size:180% 180%,190% 190%,260% 260%;
+  animation:heroColorFlow 11s ease-in-out infinite alternate!important;
+  overflow:hidden;
+}
+.hero-bg:before{
+  width:66vw;height:66vw;min-width:430px;min-height:430px;
+  right:-12vw;top:-27vw;
+  border:1px solid rgba(255,170,105,.25);
+  background:
+    radial-gradient(ellipse at 38% 40%,rgba(255,103,0,.46),rgba(255,103,0,.16) 34%,transparent 68%),
+    radial-gradient(ellipse at 65% 70%,rgba(254,203,139,.24),transparent 62%);
+  box-shadow:0 0 100px rgba(255,103,0,.18),inset 0 0 90px rgba(254,203,139,.1);
+  animation:orangePaintFlow 13s cubic-bezier(.45,0,.55,1) infinite alternate!important;
+}
+.hero-bg:after{
+  width:52vw;height:52vw;min-width:340px;min-height:340px;
+  left:12%;bottom:-34vw;
+  border:1px solid rgba(255,103,0,.2);
+  background:
+    radial-gradient(circle at 48% 42%,rgba(255,103,0,.32),rgba(255,103,0,.1) 42%,transparent 70%);
+  box-shadow:0 0 90px rgba(255,103,0,.12);
+  animation:orangePaintFlow2 17s ease-in-out infinite alternate!important;
+}
+@keyframes heroColorFlow{
+  0%{background-position:0% 40%,100% 0%,0% 50%}
+  50%{background-position:70% 100%,20% 70%,100% 50%}
+  100%{background-position:100% 20%,0% 100%,0% 50%}
+}
+@keyframes orangePaintFlow{
+  0%{transform:translate3d(-9%,3%,0) rotate(-14deg) scale(.82);filter:hue-rotate(-8deg)}
+  50%{transform:translate3d(0,12%,0) rotate(4deg) scale(1.04)}
+  100%{transform:translate3d(10%,1%,0) rotate(18deg) scale(1.18);filter:hue-rotate(8deg)}
+}
+@keyframes orangePaintFlow2{
+  0%{transform:translate3d(10%,-6%,0) rotate(12deg) scale(.88)}
+  100%{transform:translate3d(-12%,8%,0) rotate(-18deg) scale(1.16)}
+}
+.call-cta{
+  background:linear-gradient(135deg,#ff8a32 0%,#ff6700 48%,#c94c00 100%)!important;
+  border-color:rgba(255,225,198,.65)!important;
+  box-shadow:0 7px 0 #873400,0 13px 25px rgba(0,0,0,.3)!important;
+}
+.call-cta:hover{box-shadow:0 10px 0 #873400,0 18px 30px rgba(0,0,0,.32)!important}
+@keyframes callPulse{
+  0%,100%{box-shadow:0 7px 0 #873400,0 13px 25px rgba(0,0,0,.25)}
+  50%{box-shadow:0 7px 0 #873400,0 16px 34px rgba(255,103,0,.4)}
+}
+.floating-call{
+  background:linear-gradient(145deg,#ff963f,#ff6700 58%,#c94c00)!important;
+  box-shadow:0 7px 0 #873400,0 12px 28px rgba(0,0,0,.3)!important;
+}
+@keyframes floatCall{
+  0%,100%{transform:translateY(0);box-shadow:0 7px 0 #873400,0 12px 28px rgba(0,0,0,.25)}
+  50%{transform:translateY(-5px);box-shadow:0 12px 0 #873400,0 20px 34px rgba(255,103,0,.38)}
+}
+.btn.orange,.nav-cta{background:linear-gradient(135deg,#ff8a32,#ff6700 55%,#d95100)!important}
+.eyebrow{color:#ff9a55!important}
+@media(max-width:600px){
+  .hero-bg:before{width:125vw;height:125vw;right:-38vw;top:-32vw}
+  .hero-bg:after{width:100vw;height:100vw;left:-20vw;bottom:-40vw}
+}
