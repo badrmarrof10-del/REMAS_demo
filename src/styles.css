@@ -428,3 +428,62 @@ html,body{background:#f4f4f4}
     border-radius:16px!important;
   }
 }
+
+
+/* Final requested layout: no stacking cards; centered larger service icons;
+   one continuous blended color atmosphere across the full page. */
+.service-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important;max-width:1120px!important}
+.service-card{
+  position:relative!important;
+  top:auto!important;
+  z-index:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  transform:none!important;
+}
+.service-icon{
+  width:76px!important;height:76px!important;
+  margin:0 auto 18px!important;
+  display:grid!important;place-items:center!important;
+  background:transparent!important;
+  border:0!important;box-shadow:none!important;
+  color:var(--orange)!important;
+}
+.service-icon svg{width:42px!important;height:42px!important;stroke-width:1.8!important}
+.service-card .number{top:32px!important;right:30px!important}
+.scroll-atmosphere{
+  position:fixed!important;
+  inset:-18vh -12vw!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(255,103,0,.30),transparent 38%),
+    radial-gradient(ellipse at 82% 22%,rgba(255,72,125,.20),transparent 40%),
+    radial-gradient(ellipse at 72% 78%,rgba(100,92,255,.20),transparent 42%),
+    radial-gradient(ellipse at 20% 82%,rgba(255,190,80,.24),transparent 40%),
+    radial-gradient(ellipse at 50% 50%,rgba(54,190,190,.15),transparent 52%),
+    linear-gradient(125deg,#fff7ef 0%,#fff1e9 28%,#f6efff 62%,#eefafa 100%)!important;
+  background-size:180% 180%,190% 190%,190% 190%,180% 180%,200% 200%,100% 100%!important;
+  animation:fullPageColorMelt 18s ease-in-out infinite alternate!important;
+  transform:none!important;
+  filter:saturate(1.08)!important;
+}
+@keyframes fullPageColorMelt{
+  0%{background-position:0% 15%,100% 0%,100% 100%,0% 100%,45% 35%,0 0}
+  50%{background-position:75% 100%,10% 65%,15% 0%,90% 15%,100% 75%,0 0}
+  100%{background-position:100% 20%,0% 100%,80% 10%,15% 0%,0% 50%,0 0}
+}
+main,.top,footer{position:relative;z-index:1}
+.trust,.about,.about-copy{background:transparent!important;backdrop-filter:none!important}
+.about-image{background:transparent!important}
+.about-image-inner{background:transparent!important;box-shadow:none!important}
+.service-card{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(10px)}
+@media(max-width:900px){
+  .service-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+  .service-card{position:relative!important;top:auto!important;margin:0!important}
+  .service-icon{width:72px!important;height:72px!important;margin:0 auto 16px!important}
+  .service-icon svg{width:40px!important;height:40px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .scroll-atmosphere{animation:none!important}
+}
