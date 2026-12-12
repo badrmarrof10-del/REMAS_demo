@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import React,{useState,useEffect} from 'react';
 import{createRoot}from'react-dom/client';
 import{motion}from'framer-motion';
 import{Paintbrush,Phone,Mail,MapPin,ArrowUpRight,Menu,X,CheckCircle2,Home,Building2,Sparkles,ChevronDown,Clock,Star}from'lucide-react';
